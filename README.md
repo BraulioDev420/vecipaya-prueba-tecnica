@@ -10,7 +10,7 @@ Permitir la administración de un catálogo de productos y la gestión de pedido
 
 ## Tecnologías utilizadas
 
-- Angular 21.2.31
+- Angular 21
 - TypeScript
 - HTML5
 - CSS3
@@ -165,6 +165,6 @@ Estos retos fueron resueltos mediante servicios reutilizables, comunicación ent
 
 ---
 
-## Autor
+## Autor: BraulioDev420
 
 Prueba técnica desarrollada para el proceso de selección de practicantes de VeciPa'Ya.
