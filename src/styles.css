@@ -1,1 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #25352e;
+  background: #f7f7f2;
+
+  --color-principal: #173f35;
+  --color-secundario: #477b69;
+  --color-fondo: #f7f7f2;
+  --color-superficie: #ffffff;
+  --color-borde: #e3e8e1;
+  --color-texto: #25352e;
+  --color-texto-suave: #78837c;
+  --color-peligro: #b65b50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}

@@ -1,0 +1,124 @@
+<section class="contenedor-productos">
+
+  <header class="encabezado">
+    <div>
+      <h1>Gestión de productos</h1>
+      <p>Administra los productos de tu catálogo.</p>
+    </div>
+
+    <button type="button" (click)="abrirFormularioNuevo()">
+      Nuevo producto
+    </button>
+  </header>
+
+ <div
+  class="modal-fondo"
+  *ngIf="mostrarFormulario"
+  (click)="cerrarFormulario()"
+>
+
+  <div
+    class="modal-producto"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="modal-encabezado">
+
+      <h2>
+        {{
+          productoSeleccionado
+            ? 'Editar producto'
+            : 'Nuevo producto'
+        }}
+      </h2>
+
+      <button
+        type="button"
+        class="btn-cerrar"
+        (click)="cerrarFormulario()"
+      >
+        ✕
+      </button>
+
+    </div>
+
+    <app-formulario-producto
+      [producto]="productoSeleccionado"
+      (guardar)="guardarProducto($event)"
+      (cancelar)="cerrarFormulario()"
+    >
+    </app-formulario-producto>
+
+  </div>
+
+</div>
+
+
+  <p *ngIf="mensajeError" class="mensaje-error">
+    {{ mensajeError }}
+  </p>
+
+  <div class="buscador">
+    <input type="text" placeholder="Buscar producto por nombre..." [(ngModel)]="textoBusqueda"
+      (ngModelChange)="buscarProductos()" />
+  </div>
+
+  <div class="tabla-contenedor">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let producto of productos">
+
+          <td>
+            <strong>{{ producto.nombre }}</strong>
+            <small>{{ producto.descripcion }}</small>
+          </td>
+
+          <td>{{ producto.categoria }}</td>
+
+          <td>
+            {{ producto.precio | currency:'COP':'symbol':'1.0-0' }}
+          </td>
+
+          <td>{{ producto.cantidadDisponible }}</td>
+
+          <td>
+            <span [class.activo]="producto.activo" [class.inactivo]="!producto.activo">
+              {{ producto.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+
+          <td>
+            <button type="button" (click)="editarProducto(producto)">
+              Editar
+            </button>
+
+            <button type="button" (click)="eliminarProducto(producto.id)">
+              Eliminar
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="productos.length === 0">
+          <td colspan="6">
+            No se encontraron productos.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</section>

@@ -1,0 +1,232 @@
+<section class="contenedor-pedidos">
+
+  <header class="encabezado">
+    <div>
+      <h1>Gestión de pedidos</h1>
+      <p>Consulta y administra los pedidos de tus clientes.</p>
+    </div>
+  </header>
+  <div class="acciones-productos">
+
+    <button class="btn-nuevo" (click)="abrirModalProducto()">
+      + Nuevo Pedido
+    </button>
+
+  </div>
+  
+
+  <div class="resumen-pedidos">
+
+    <div class="resumen-item">
+      <span>Total de pedidos</span>
+      <strong>{{ pedidos.length }}</strong>
+    </div>
+
+    <div class="resumen-item">
+      <span>Pendientes</span>
+      <strong>{{ totalPendientes }}</strong>
+    </div>
+
+    <div class="resumen-item">
+      <span>Entregados</span>
+      <strong>{{ totalEntregados }}</strong>
+    </div>
+
+  </div>
+
+  <div class="tabla-contenedor">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Detalle</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let pedido of pedidos">
+
+          <td>#{{ pedido.id }}</td>
+
+          <td>
+            <strong>{{ pedido.nombreCliente }}</strong>
+            <small>{{ pedido.direccion }}</small>
+          </td>
+
+          <td>
+            {{ pedido.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td>
+            {{ pedido.total | currency:'COP':'symbol':'1.0-0' }}
+          </td>
+
+          <td>
+
+            <span class="estado" [ngClass]="{
+                'pendiente': pedido.estado === estados.PENDIENTE,
+                'preparacion': pedido.estado === estados.EN_PREPARACION,
+                'camino': pedido.estado === estados.EN_CAMINO,
+                'entregado': pedido.estado === estados.ENTREGADO,
+                'cancelado': pedido.estado === estados.CANCELADO
+              }">
+              {{ pedido.estado }}
+            </span>
+
+          </td>
+
+          <td>
+
+            <button class="btn-detalle" (click)="verDetalle(pedido)">
+              Ver detalle
+            </button>
+
+          </td>
+
+          <td>
+
+            <select [value]="pedido.estado" (change)="actualizarEstado(
+                pedido.id,
+                $any($event.target).value
+              )" [disabled]="
+                pedido.estado === estados.ENTREGADO ||
+                pedido.estado === estados.CANCELADO
+              ">
+
+              <option [value]="estados.PENDIENTE">
+                Pendiente
+              </option>
+
+              <option [value]="estados.EN_PREPARACION">
+                En preparación
+              </option>
+
+              <option [value]="estados.EN_CAMINO">
+                En camino
+              </option>
+
+              <option [value]="estados.ENTREGADO">
+                Entregado
+              </option>
+
+              <option [value]="estados.CANCELADO">
+                Cancelado
+              </option>
+
+            </select>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="pedidos.length === 0">
+          <td colspan="7" class="sin-resultados">
+            Todavía no hay pedidos registrados.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <section class="detalle-pedido" *ngIf="pedidoSeleccionado">
+
+    <h2>
+      Detalle del pedido #{{ pedidoSeleccionado.id }}
+    </h2>
+
+    <p>
+      <strong>Cliente:</strong>
+      {{ pedidoSeleccionado.nombreCliente }}
+    </p>
+
+    <p>
+      <strong>Dirección:</strong>
+      {{ pedidoSeleccionado.direccion }}
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio unitario</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="
+            let detalle of pedidoSeleccionado.detalles
+          ">
+
+          <td>
+            {{ detalle.nombreProducto }}
+          </td>
+
+          <td>
+            {{ detalle.cantidad }}
+          </td>
+
+          <td>
+            {{
+            detalle.precioUnitario
+            | currency:'COP':'symbol':'1.0-0'
+            }}
+          </td>
+
+          <td>
+            {{
+            detalle.subtotal
+            | currency:'COP':'symbol':'1.0-0'
+            }}
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>
+      Total:
+      {{
+      pedidoSeleccionado.total
+      | currency:'COP':'symbol':'1.0-0'
+      }}
+    </h3>
+
+  </section>
+  <div class="modal-fondo" *ngIf="mostrarModalProducto">
+
+    <div class="modal-producto">
+
+      <div class="modal-encabezado">
+
+        <h2>Nuevo Pedido</h2>
+
+        <button class="btn-cerrar" (click)="cerrarModalProducto()">
+          ✕
+        </button>
+
+      </div>
+
+      <app-formulario-pedido (pedidoCreado)="cargarPedidos()", (productoGuardado)="cerrarModalProducto()"></app-formulario-pedido>
+
+    </div>
+
+  </div>
+
+</section>

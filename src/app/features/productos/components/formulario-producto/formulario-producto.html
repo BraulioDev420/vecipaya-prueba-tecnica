@@ -1,0 +1,96 @@
+<section class="formulario-contenedor">
+
+  <h2>{{ producto ? 'Editar producto' : 'Nuevo producto' }}</h2>
+
+  <form (ngSubmit)="guardarFormulario()" #formulario="ngForm">
+
+    <div class="campo">
+      <label for="nombre">Nombre del producto</label>
+      <input
+        id="nombre"
+        type="text"
+        name="nombre"
+        [(ngModel)]="datosProducto.nombre"
+        required
+        maxlength="100"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción</label>
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        [(ngModel)]="datosProducto.descripcion"
+        required
+        maxlength="300"
+      ></textarea>
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <input
+        id="categoria"
+        type="text"
+        name="categoria"
+        [(ngModel)]="datosProducto.categoria"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="precio">Precio</label>
+      <input
+        id="precio"
+        type="number"
+        name="precio"
+        [(ngModel)]="datosProducto.precio"
+        min="0.01"
+        step="0.01"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="cantidadDisponible">Cantidad disponible</label>
+      <input
+        id="cantidadDisponible"
+        type="number"
+        name="cantidadDisponible"
+        [(ngModel)]="datosProducto.cantidadDisponible"
+        min="0"
+        step="1"
+        required
+      />
+    </div>
+
+    <div class="campo campo-estado">
+      <label>
+        <input
+          type="checkbox"
+          name="activo"
+          [(ngModel)]="datosProducto.activo"
+        />
+        Producto activo
+      </label>
+    </div>
+
+    <div class="acciones">
+      <button
+        type="submit"
+        [disabled]="formulario.invalid"
+      >
+        Guardar producto
+      </button>
+
+      <button
+        type="button"
+        (click)="cancelarFormulario()"
+      >
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+</section>

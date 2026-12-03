@@ -1,0 +1,101 @@
+<section class="contenedor-formulario">
+
+    <h2>Nuevo pedido</h2>
+
+    <div class="grupo-campos">
+
+        <div class="campo">
+            <label>Cliente</label>
+
+            <input type="text" [(ngModel)]="nombreCliente" placeholder="Nombre del cliente">
+        </div>
+
+        <div class="campo">
+            <label>Dirección</label>
+
+            <input type="text" [(ngModel)]="direccion" placeholder="Dirección de entrega">
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="fila-producto">
+
+        <div class="campo">
+            <label>Producto</label>
+
+            <select [(ngModel)]="idProductoSeleccionado">
+
+                <option [ngValue]="0">
+                    Seleccione un producto
+                </option>
+
+                <option *ngFor="let producto of productos" [ngValue]="producto.id">
+                    {{ producto.nombre }}
+                    ({{ producto.cantidadDisponible }} disponibles)
+                </option>
+
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Cantidad</label>
+
+            <input type="number" min="1" [(ngModel)]="cantidadSeleccionada">
+        </div>
+
+        <button type="button" class="btn-agregar" (click)="agregarProducto()">
+            Agregar
+        </button>
+
+    </div>
+
+    <table *ngIf="productosSeleccionados.length > 0">
+
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="
+          let item of productosSeleccionados;
+          let i = index
+        ">
+                <td>
+                    {{ obtenerNombreProducto(item.idProducto) }}
+                </td>
+
+                <td>
+                    {{ item.cantidad }}
+                </td>
+
+                <td>
+
+                    <button type="button" class="btn-eliminar" (click)="eliminarProducto(i)">
+                        Eliminar
+                    </button>
+
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+    <div class="resumen-pedido" *ngIf="productosSeleccionados.length > 0">
+        <strong>
+            Total:
+            {{ obtenerTotal() | currency:'COP':'symbol':'1.0-0' }}
+        </strong>
+    </div>
+
+    <button type="button" class="btn-guardar" (click)="crearPedido()">
+        Crear pedido
+    </button>
+
+</section>
