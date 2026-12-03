@@ -150,6 +150,9 @@ El repositorio incluye capturas de pantalla donde se muestran:
 - Actualización de estados.
 - Control de inventario.
 
+Las capturas del funcionamiento de la aplicación se encuentran en:
+
+docs/capturas/
 ---
 
 ## Dificultades encontradas
